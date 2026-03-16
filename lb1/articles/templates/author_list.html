@@ -1,0 +1,12 @@
+<h1>Статті автора: {{ author }}</h1>
+
+<ul>
+    {% for article in articles %}
+        <li>
+            <strong>{{ article.title }}</strong> ({{ article.publish_day|date:"d.m.Y" }})
+            <p>{{ article.text|truncatewords:20 }}</p>
+        </li>
+    {% empty %}
+        <li>У цього автора поки немає статей.</li>
+    {% endfor %}
+</ul>

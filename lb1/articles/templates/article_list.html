@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Список статтей{% endblock %}
+
+{% block content %}
+    <h2>Всі статті</h2>
+    {# iterate all articles #}
+    {% for article in articles %}
+        <article>
+            <h3><a href="{% url 'article_detail' pk=article.pk %}">{{ article.title }}</a></h3>
+            {# | = фільтр date "d.m.Y" = format date to another format  #}
+            <p>Автор: {{ article.author }} | Дата: {{ article.publish_day|date:"d.m.Y" }}</p>
+            {# leave only 30 words and other words are deleted #}
+            <p>{{ article.text|truncatewords:30 }}</p>
+            <hr>
+        </article>
+        {# if list of articles is empty this will be shown #}
+    {% empty %}
+        <p>Статтей поки немає.</p>
+    {% endfor %}
+{% endblock %}
